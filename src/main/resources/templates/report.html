@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+
+<div th:if="${!allEmps.empty}">
+<h1 style="color:red;text-align:center">Employees Report</h1>
+
+<table border="1" align="center" bgcolor="cyan">
+<tr style="color:red">
+<th>id</th> <th>name</th> <th>deptno</th> <th>job</th> <th>salary</th> <th>operations</th>                                           
+</tr>
+
+<tr th:each="emp:${allEmps}" style="color:blue">
+<td><span th:text="${emp.id}"></span></td>
+<td><span th:text="${emp.name}"></span></td>
+<td><span th:text="${emp.deptno}"></span></td>
+<td><span th:text="${emp.job}"></span></td>
+<td><span th:text="${emp.sal}"></span></td>
+<td><a th:href="@{/employee/edit(id=${emp.id})}">EDIT</a> <a th:href="@{/employee/delete(id=${emp.id})}" onclick="return confirm('Do you want to delete the record')">DELETE</a></td>
+</tr>
+</table>
+</div>
+
+<div th:if="${allEmps.empty}">
+<h1 style="color:red;text-align:center">EMPLOYEES NOT FOUND</h1>
+</div>
+
+<h2 style="color:red;text-align:center" th:text="${resultMsg}"></h2>
+
+
+<center>
+<a th:href="@{/employee/add}">add employee</a> &nbsp; &nbsp;
+<a th:href="@{/employee/}">home</a> &nbsp; &nbsp;
+</center>
+
+
+</html>
+
+
+
